@@ -61,6 +61,7 @@ function main(): void {
     rmSync(join(outputDir, entry), { recursive: true, force: true });
   }
 
+  // Stable key order and a trailing newline: identical bytes per run.
   writeFileSync(join(outputDir, "POSTS.json"), JSON.stringify({ posts }, null, 2) + "\n");
   console.log(`boost-x-1214: wrote ${posts.length} posts to ${join(outputDir, "POSTS.json")}`);
 }
